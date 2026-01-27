@@ -1,5 +1,26 @@
 #include "palindrome.h"
+#include <string>
 
 bool IsPalindrome(const std::string& str) {
-    return false;
+    int left = 0, right = str.size() - 1;
+
+    while (left < right && str[left] == ' ')
+        left++;
+
+    while (left < right && str[right] == ' ')
+        right--;
+
+    while (left < right) {
+        if (str[left] != str[right])
+            return false;
+
+        left++;
+        right--;
+
+        while (left < right && str[left] == ' ')
+            left++;
+        while (left < right && str[right] == ' ')
+            right--;
+    }
+    return true;
 }
