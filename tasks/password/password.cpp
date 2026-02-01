@@ -2,10 +2,17 @@
 #include <cctype>
 
 bool ValidatePassword(const std::string& password) {
-    int up = 0, low = 0, dig = 0, other = 0;
-    if (password.size() >= 8 && password.size() <= 14) {
+    int up = 0;
+    int low = 0;
+    int dig = 0;
+    int other = 0;
+    constexpr int symb_min = 33;
+    constexpr int symb_max = 126;
+    constexpr std::size_t min_len = 8;
+    constexpr std::size_t max_len = 14;
+    if (password.size() >= min_len && password.size() <= max_len) {
         for (int i = 0; i < password.size(); ++i) {
-            if (!(int(password[i]) >= 33 && int(password[i]) <= 126)) {
+            if (!(static_cast<int>(password[i]) >= symb_min && static_cast<int>(password[i]) <= symb_max)) {
                 return false;
             }
             if (std::isupper(password[i])) {
