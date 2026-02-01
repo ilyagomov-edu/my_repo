@@ -8,12 +8,12 @@ bool IsPalindrome(const std::string& str) {
         left++;
     }
 
-    while (left < right && str[right-1] == ' ') {
+    while (left < right && str[right - 1] == ' ') {
         right--;
     }
 
     while (left < right) {
-        if (str[left] != str[right-1]) {
+        if (str[left] != str[right - 1]) {
             return false;
         }
 
@@ -23,7 +23,7 @@ bool IsPalindrome(const std::string& str) {
         while (left < right && str[left] == ' ') {
             left++;
         }
-        while (left < right && str[right-1] == ' ') {
+        while (left < right && str[right - 1] == ' ') {
             right--;
         }
     }
