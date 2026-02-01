@@ -13,7 +13,7 @@ bool IsPalindrome(const std::string& str) {
     }
 
     while (left < right) {
-        if (str[left] != str[right]){
+        if (str[left] != str[right]) {
             return false;
         }
             
