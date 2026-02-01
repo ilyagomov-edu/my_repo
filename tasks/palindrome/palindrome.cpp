@@ -2,7 +2,7 @@
 
 bool IsPalindrome(const std::string& str) {
     int left = 0;
-    int right = str.size() - 1;
+    size_t right = str.size() - 1;
 
     while (left < right && str[left] == ' ') {
         left++;
@@ -13,9 +13,10 @@ bool IsPalindrome(const std::string& str) {
     }
 
     while (left < right) {
-        if (str[left] != str[right])
+        if (str[left] != str[right]){
             return false;
-
+        }
+            
         left++;
         right--;
 
