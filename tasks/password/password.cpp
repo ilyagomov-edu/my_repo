@@ -6,13 +6,13 @@ bool ValidatePassword(const std::string& password) {
     int low = 0;
     int dig = 0;
     int other = 0;
-    constexpr int symb_min = 33;
-    constexpr int symb_max = 126;
-    constexpr std::size_t min_len = 8;
-    constexpr std::size_t max_len = 14;
-    if (password.size() >= min_len && password.size() <= max_len) {
+    constexpr int SymbMin = 33;
+    constexpr int SymbMax = 126;
+    constexpr std::size_t MinLen = 8;
+    constexpr std::size_t MaxLen = 14;
+    if (password.size() >= MinLen && password.size() <= MaxLen) {
         for (int i = 0; i < password.size(); ++i) {
-            if (!(static_cast<int>(password[i]) >= symb_min && static_cast<int>(password[i]) <= symb_max)) {
+            if (!(static_cast<int>(password[i]) >= SymbMin && static_cast<int>(password[i]) <= SymbMax)) {
                 return false;
             }
             if (std::isupper(password[i])) {
