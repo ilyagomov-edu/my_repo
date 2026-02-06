@@ -2,21 +2,24 @@
 #include <cctype>
 
 bool ValidatePassword(const std::string& password) {
-    constexpr char SYMB_MIN = 33;
-    constexpr char SYMB_MAX = 126;
-    constexpr std::size_t MIN_LEN = 8;
-    constexpr std::size_t MAX_LEN = 14;
+    constexpr char SymbMin = 33;
+    constexpr char SymbMax = 126;
+    constexpr std::size_t MinLen = 8;
+    constexpr std::size_t MaxLen = 14;
 
-    if (password.size() < MIN_LEN || password.size() > MAX_LEN) {
+    if (password.size() < MinLen || password.size() > MaxLen) {
         return false;
     }
 
-    int up = 0, low = 0, dig = 0, other = 0;
+    int up = 0;
+    int low = 0;
+    int dig = 0;
+    int other = 0;
 
     for (size_t i = 0; i < password.size(); ++i) {
         char symb = static_cast<char>(password[i]);
 
-        if (symb < SYMB_MIN || symb > SYMB_MAX) {
+        if (symb < SymbMin || symb > SymbMax) {
             return false;
         }
 
