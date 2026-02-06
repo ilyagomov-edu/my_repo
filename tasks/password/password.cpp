@@ -2,33 +2,34 @@
 #include <cctype>
 
 bool ValidatePassword(const std::string& password) {
-    int up = 0;
-    int low = 0;
-    int dig = 0;
-    int other = 0;
-    constexpr int SymbMin = 33;
-    constexpr int SymbMax = 126;
-    constexpr std::size_t MinLen = 8;
-    constexpr std::size_t MaxLen = 14;
-    if (password.size() >= MinLen && password.size() <= MaxLen) {
-        for (int i = 0; i < password.size(); ++i) {
-            if (!(static_cast<int>(password[i]) >= SymbMin && static_cast<int>(password[i]) <= SymbMax)) {
-                return false;
-            }
-            if (std::isupper(password[i])) {
-                up = 1;
-            } else if (std::islower(password[i])) {
-                low = 1;
-            } else if (std::isdigit(password[i])) {
-                dig = 1;
-            } else {
-                other = 1;
-            }
-        }
-    }
-    if (other + up + low + dig >= 3) {
-        return true;
-    } else {
+    constexpr char SYMB_MIN = 33;
+    constexpr char SYMB_MAX = 126;
+    constexpr std::size_t MIN_LEN = 8;
+    constexpr std::size_t MAX_LEN = 14;
+
+    if (password.size() < MIN_LEN || password.size() > MAX_LEN) {
         return false;
     }
+
+    int up = 0, low = 0, dig = 0, other = 0;
+
+    for (size_t i = 0; i < password.size(); ++i) {
+        char symb = static_cast<char>(password[i]);
+
+        if (symb < SYMB_MIN || symb > SYMB_MAX) {
+            return false;
+        }
+
+        if (std::isupper(symb)) {
+            up = 1;
+        } else if (std::islower(symb)) {
+            low = 1;
+        } else if (std::isdigit(symb)) {
+            dig = 1;
+        } else {
+            other = 1;
+        }
+    }
+
+    return (up + low + dig + other) >= 3;
 }
