@@ -1,12 +1,12 @@
 #include "password.h"
 #include <cctype>
 
-bool ValidatePassword(const std::string& password) {
-    constexpr char SymbMin = 33;
-    constexpr char SymbMax = 126;
-    constexpr std::size_t MinLen = 8;
-    constexpr std::size_t MaxLen = 14;
+constexpr char SymbMin = 33;
+constexpr char SymbMax = 126;
+constexpr size_t MinLen = 8;
+constexpr size_t MaxLen = 14;
 
+bool ValidatePassword(const std::string& password) {
     if (password.size() < MinLen || password.size() > MaxLen) {
         return false;
     }
@@ -17,7 +17,7 @@ bool ValidatePassword(const std::string& password) {
     int other = 0;
 
     for (size_t i = 0; i < password.size(); ++i) {
-        char symb = static_cast<char>(password[i]);
+        char symb = password[i];
 
         if (symb < SymbMin || symb > SymbMax) {
             return false;
