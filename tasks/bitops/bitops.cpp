@@ -10,6 +10,11 @@ constexpr int ShiftByte5 = 8;
 constexpr int ShiftByte6 = 24;
 constexpr int ShiftByte7 = 40;
 constexpr int ShiftByte8 = 56;
+constexpr int Two = 2;
+constexpr int Four = 4;
+constexpr int Eight = 8;
+constexpr int SixTeen = 16;
+constexpr int ThirtyTwo = 32;
 constexpr uint64_t ByteMask1 = 0x00000000000000FF;
 constexpr uint64_t ByteMask2 = 0x000000000000FF00;
 constexpr uint64_t ByteMask3 = 0x0000000000FF0000;
@@ -146,13 +151,17 @@ bool IsPowerOfTwo(uint64_t value) {
 }
 
 uint64_t RoundUpToPowerOfTwo(uint64_t value) {
-    if (value == 0) {
+    if (value <= 1) {
         return 1;
     }
-    while (!((value != 0) && ((value - 1) & value) == 0)) {
-        value += 1;
-    }
-    return value;
+    value--;
+    value = value | (value >> 1);
+    value = value | (value >> Two);
+    value = value | (value >> Four);
+    value = value | (value >> Eight);
+    value = value | (value >> SixTeen);
+    value = value | (value >> ThirtyTwo);
+    return value + 1;
 }
 
 uint64_t AlignDown(uint64_t value, uint64_t alignment) {
