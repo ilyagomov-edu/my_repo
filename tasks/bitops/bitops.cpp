@@ -46,7 +46,7 @@ uint64_t ReverseBitsInBytes(uint64_t value) {
     for (int i = 0; i < BitsInByte; ++i) {
         uint64_t res_byte = 0;
         uint64_t cur_byte = (value >> (i * BitsInByte)) & LastByteMask;
-        for (int j = 0; j < 8; ++j) {
+        for (int j = 0; j < BitsInByte; ++j) {
             res_byte = (res_byte << 1) | (cur_byte & 1);
             cur_byte = cur_byte >> 1;
         }
@@ -65,7 +65,7 @@ uint64_t SetBits(uint64_t value, uint64_t offset, uint64_t count, uint64_t bits)
 
     offset %= BitsInValue;
 
-    uint64_t mask = ((uint64_t(1) << count) - 1) << offset;
+    uint64_t mask = ((static_cast<uint64_t>(1) << count) - 1) << offset;
     value = value & (~mask);
     value = value | ((bits << offset) & mask);
     return value;
@@ -79,7 +79,7 @@ uint64_t ExtractBits(uint64_t value, uint64_t offset, uint64_t count) {
         return value >> offset;
     }
     offset %= BitsInValue;
-    uint64_t mask = (uint64_t(1) << count) - 1;
+    uint64_t mask = (static_cast<uint64_t>(1) << count) - 1;
     return (value >> offset) & mask;
 }
 
