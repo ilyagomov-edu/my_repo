@@ -10,16 +10,25 @@ constexpr int ShiftByte5 = 24;
 constexpr int ShiftByte6 = 16;
 constexpr int ShiftByte7 = 8;
 constexpr int ShiftByte8 = 0;
+constexpr uint64_t ByteMask1 = 0x00000000000000FF;
+constexpr uint64_t ByteMask2 = 0x000000000000FF00;
+constexpr uint64_t ByteMask3 = 0x0000000000FF0000;
+constexpr uint64_t ByteMask4 = 0x00000000FF000000;
+constexpr uint64_t ByteMask5 = 0x000000FF00000000;
+constexpr uint64_t ByteMask6 = 0x0000FF0000000000;
+constexpr uint64_t ByteMask7 = 0x00FF000000000000;
+constexpr uint64_t ByteMask8 = 0xFF00000000000000;
+constexpr uint64_t LastByteMask = 0xFF;
 
 uint64_t SwapBytes(uint64_t value) {
-    uint64_t byte1 = ((value & 0x00000000000000FF) << ShiftByte1);
-    uint64_t byte2 = ((value & 0x000000000000FF00) << ShiftByte2);
-    uint64_t byte3 = ((value & 0x0000000000FF0000) << ShiftByte3);
-    uint64_t byte4 = ((value & 0x00000000FF000000) << ShiftByte4);
-    uint64_t byte5 = ((value & 0x000000FF00000000) >> ShiftByte5);
-    uint64_t byte6 = ((value & 0x0000FF0000000000) >> ShiftByte6);
-    uint64_t byte7 = ((value & 0x00FF000000000000) >> ShiftByte7);
-    uint64_t byte8 = ((value & 0xFF00000000000000) >> ShiftByte8);
+    uint64_t byte1 = ((value & ByteMask1) << ShiftByte1);
+    uint64_t byte2 = ((value & ByteMask2) << ShiftByte2);
+    uint64_t byte3 = ((value & ByteMask3) << ShiftByte3);
+    uint64_t byte4 = ((value & ByteMask4) << ShiftByte4);
+    uint64_t byte5 = ((value & ByteMask5) >> ShiftByte5);
+    uint64_t byte6 = ((value & ByteMask6) >> ShiftByte6);
+    uint64_t byte7 = ((value & ByteMask7) >> ShiftByte7);
+    uint64_t byte8 = ((value & ByteMask8) >> ShiftByte8);
     return byte1 | byte2 | byte3 | byte4 | byte5 | byte6 | byte7 | byte8;
 }
 
@@ -36,7 +45,7 @@ uint64_t ReverseBitsInBytes(uint64_t value) {
     uint64_t res = 0;
     for (int i = 0; i < BitsInByte; ++i) {
         uint64_t res_byte = 0;
-        uint64_t cur_byte = (value >> (i * BitsInByte)) & 0xFF;
+        uint64_t cur_byte = (value >> (i * BitsInByte)) & LastByteMask;
         for (int j = 0; j < 8; ++j) {
             res_byte = (res_byte << 1) | (cur_byte & 1);
             cur_byte = cur_byte >> 1;
