@@ -1,20 +1,31 @@
 #include "bitops.h"
 
+constexpr int BitsInValue = 64;
+constexpr int BitsInByte = 8;
+constexpr int ShiftByte1 = 56;
+constexpr int ShiftByte2 = 48;
+constexpr int ShiftByte3 = 40;
+constexpr int ShiftByte4 = 32;
+constexpr int ShiftByte5 = 24;
+constexpr int ShiftByte6 = 16;
+constexpr int ShiftByte7 = 8;
+constexpr int ShiftByte8 = 0;
+
 uint64_t SwapBytes(uint64_t value) {
-    uint64_t byte1 = ((value & 0x00000000000000FF) << 56);
-    uint64_t byte2 = ((value & 0x000000000000FF00) << 40);
-    uint64_t byte3 = ((value & 0x0000000000FF0000) << 24);
-    uint64_t byte4 = ((value & 0x00000000FF000000) << 8);
-    uint64_t byte5 = ((value & 0x000000FF00000000) >> 8);
-    uint64_t byte6 = ((value & 0x0000FF0000000000) >> 24);
-    uint64_t byte7 = ((value & 0x00FF000000000000) >> 40);
-    uint64_t byte8 = ((value & 0xFF00000000000000) >> 56);
+    uint64_t byte1 = ((value & 0x00000000000000FF) << ShiftByte1);
+    uint64_t byte2 = ((value & 0x000000000000FF00) << ShiftByte2);
+    uint64_t byte3 = ((value & 0x0000000000FF0000) << ShiftByte3);
+    uint64_t byte4 = ((value & 0x00000000FF000000) << ShiftByte4);
+    uint64_t byte5 = ((value & 0x000000FF00000000) >> ShiftByte5);
+    uint64_t byte6 = ((value & 0x0000FF0000000000) >> ShiftByte6);
+    uint64_t byte7 = ((value & 0x00FF000000000000) >> ShiftByte7);
+    uint64_t byte8 = ((value & 0xFF00000000000000) >> ShiftByte8);
     return byte1 | byte2 | byte3 | byte4 | byte5 | byte6 | byte7 | byte8;
 }
 
 uint64_t ReverseBits(uint64_t value) {
     uint64_t res = 0;
-    for (int i = 0; i < 64; ++i) {
+    for (int i = 0; i < BitsInValue; ++i) {
         res = (res << 1) | (value & 1);
         value = value >> 1;
     }
@@ -23,14 +34,14 @@ uint64_t ReverseBits(uint64_t value) {
 
 uint64_t ReverseBitsInBytes(uint64_t value) {
     uint64_t res = 0;
-    for (int i = 0; i < 8; ++i) {
+    for (int i = 0; i < BitsInByte; ++i) {
         uint64_t res_byte = 0;
-        uint64_t cur_byte = (value >> (i * 8)) & 0xFF;
+        uint64_t cur_byte = (value >> (i * BitsInByte)) & 0xFF;
         for (int j = 0; j < 8; ++j) {
             res_byte = (res_byte << 1) | (cur_byte & 1);
             cur_byte = cur_byte >> 1;
         }
-        res = res | (res_byte << (i * 8));
+        res = res | (res_byte << (i * BitsInByte));
     }
     return res;
 }
@@ -39,11 +50,11 @@ uint64_t SetBits(uint64_t value, uint64_t offset, uint64_t count, uint64_t bits)
     if (count == 0) {
         return value;
     }
-    if (count >= 64) {
+    if (count >= BitsInValue) {
         return bits;
     }
 
-    offset %= 64;
+    offset %= BitsInValue;
 
     uint64_t mask = ((uint64_t(1) << count) - 1) << offset;
     value = value & (~mask);
@@ -55,10 +66,10 @@ uint64_t ExtractBits(uint64_t value, uint64_t offset, uint64_t count) {
     if (count == 0) {
         return 0;
     }
-    if (count >= 64) {
+    if (count >= BitsInValue) {
         return value >> offset;
     }
-    offset %= 64;
+    offset %= BitsInValue;
     uint64_t mask = (uint64_t(1) << count) - 1;
     return (value >> offset) & mask;
 }
@@ -75,7 +86,7 @@ uint32_t CountSetBits(uint64_t value) {
 uint32_t CountTrailingZeros(uint64_t value) {
     uint32_t count = 0;
     if (value == 0) {
-        return 64;
+        return BitsInValue;
     }
     while ((value & 1) == 0) {
         count++;
@@ -88,10 +99,10 @@ uint32_t CountTrailingZeros(uint64_t value) {
 uint32_t CountLeadingZeros(uint64_t value) {
     uint32_t count = 0;
     if (value == 0) {
-        return 64;
+        return BitsInValue;
     }
 
-    for (int i = 63; i >= 0; --i) {
+    for (int i = BitsInValue - 1; i >= 0; --i) {
         if ((value >> i) & 1) {
             break;
         }
@@ -101,13 +112,13 @@ uint32_t CountLeadingZeros(uint64_t value) {
 }
 
 uint64_t RotateLeft(uint64_t value, uint32_t shift) {
-    shift = shift % 64;
-    return (value << shift) | (value >> (64 - shift));
+    shift = shift % BitsInValue;
+    return (value << shift) | (value >> (BitsInValue - shift));
 }
 
 uint64_t RotateRight(uint64_t value, uint32_t shift) {
-    shift = shift % 64;
-    return (value >> shift) | (value << (64 - shift));
+    shift = shift % BitsInValue;
+    return (value >> shift) | (value << (BitsInValue - shift));
 }
 
 bool IsPowerOfTwo(uint64_t value) {
