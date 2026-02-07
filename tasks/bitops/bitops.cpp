@@ -65,6 +65,10 @@ uint64_t SetBits(uint64_t value, uint64_t offset, uint64_t count, uint64_t bits)
 
     offset %= BitsInValue;
 
+    if (offset + count > BitsInValue) {
+        count = BitsInValue - offset;
+    }
+
     uint64_t mask = ((static_cast<uint64_t>(1) << count) - 1) << offset;
     value = value & (~mask);
     value = value | ((bits << offset) & mask);
@@ -75,10 +79,11 @@ uint64_t ExtractBits(uint64_t value, uint64_t offset, uint64_t count) {
     if (count == 0) {
         return 0;
     }
+    offset %= BitsInValue;
     if (count >= BitsInValue) {
         return value >> offset;
     }
-    offset %= BitsInValue;
+
     uint64_t mask = (static_cast<uint64_t>(1) << count) - 1;
     return (value >> offset) & mask;
 }
@@ -121,11 +126,17 @@ uint32_t CountLeadingZeros(uint64_t value) {
 }
 
 uint64_t RotateLeft(uint64_t value, uint32_t shift) {
+    if (shift == 0) {
+        return value;
+    }
     shift = shift % BitsInValue;
     return (value << shift) | (value >> (BitsInValue - shift));
 }
 
 uint64_t RotateRight(uint64_t value, uint32_t shift) {
+    if (shift == 0) {
+        return value;
+    }
     shift = shift % BitsInValue;
     return (value >> shift) | (value << (BitsInValue - shift));
 }
