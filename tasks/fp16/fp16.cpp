@@ -32,7 +32,7 @@ float ConvertFloat16ToFloat(uint16_t float16_bits) {
             value = NAN;
         }
     } else {
-        value = std::ldexp(TwoInTenthDegree + mantissa, exp - (Bias + MantissaBits));
+        value = static_cast<float>(std::ldexp(TwoInTenthDegree + mantissa, exp - (Bias + MantissaBits)));
     }
     if (sign == 1) {
         return -value;
