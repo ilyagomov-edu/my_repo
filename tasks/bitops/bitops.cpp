@@ -126,18 +126,18 @@ uint32_t CountLeadingZeros(uint64_t value) {
 }
 
 uint64_t RotateLeft(uint64_t value, uint32_t shift) {
+    shift %= BitsInValue;
     if (shift == 0) {
         return value;
     }
-    shift = shift % BitsInValue;
     return (value << shift) | (value >> (BitsInValue - shift));
 }
 
 uint64_t RotateRight(uint64_t value, uint32_t shift) {
+    shift %= BitsInValue;
     if (shift == 0) {
         return value;
     }
-    shift = shift % BitsInValue;
     return (value >> shift) | (value << (BitsInValue - shift));
 }
 
