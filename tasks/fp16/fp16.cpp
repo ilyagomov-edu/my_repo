@@ -5,11 +5,12 @@
 constexpr int Bias = 15;
 constexpr int MantissaBits = 10;
 constexpr int TwoInTenthDegree = 1024;
+constexpr int MaxExp = 31;
 constexpr uint16_t MantissaMask = 0x3FF;
 constexpr uint16_t ExpMask = 0x1F;
 
 float ConvertFloat16ToFloat(uint16_t float16_bits) {
-    float value;
+    float value = 0.0f;
     int sign = (float16_bits >> Bias) & 1;
     int mantissa = float16_bits & MantissaMask;
     int exp = (float16_bits >> MantissaBits) & ExpMask;
@@ -22,9 +23,9 @@ float ConvertFloat16ToFloat(uint16_t float16_bits) {
                 return 0.0f;
             }
         } else {
-            value = std::ldexp(mantissa, -(MantissaBits + Bias - 1));
+            value = static_cast<float>(std::ldexp(mantissa, -(MantissaBits + Bias - 1)));
         }
-    } else if (exp == 31) {
+    } else if (exp == MaxExp) {
         if (mantissa == 0) {
             value = std::numeric_limits<float>::infinity();
         } else {
