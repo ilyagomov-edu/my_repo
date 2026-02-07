@@ -3,7 +3,7 @@
 #include <limits>
 
 constexpr int Bias = 15;
-consteval int MantissaBits = 10;
+constexpr int MantissaBits = 10;
 constexpr int TwoInTenthDegree = 1024;
 constexpr uint16_t MantissaMask = 0x3FF;
 constexpr uint16_t ExpMask = 0x1F;
