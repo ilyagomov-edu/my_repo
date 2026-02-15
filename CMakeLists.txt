@@ -11,6 +11,8 @@ include(cmake/BuildFlags.cmake)
 include(cmake/TestSolution.cmake)
 
 find_package(Catch REQUIRED)
+find_package(Threads REQUIRED)
+link_libraries(Threads::Threads)
 
 include_directories(util)
 
@@ -34,6 +36,7 @@ add_subdirectory(tasks/fp16)
 
 
 # 2
+add_subdirectory(tasks/interpreter)
 add_subdirectory(tasks/sort_students)
 add_subdirectory(tasks/tests_checking)
 add_subdirectory(tasks/admission)
@@ -54,6 +57,8 @@ add_subdirectory(tasks/remove)
 add_subdirectory(tasks/enumerate)
 add_subdirectory(tasks/lru_cache)
 add_subdirectory(tasks/http_builder)
+add_subdirectory(tasks/bpe_tokenizer)
+add_subdirectory(tasks/game_of_life)
 
 # project
 add_subdirectory(tasks/image_processor)
