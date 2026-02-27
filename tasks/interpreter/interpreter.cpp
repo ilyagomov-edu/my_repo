@@ -6,7 +6,7 @@ Interpreter::Interpreter(size_t tape_size) : tape_(tape_size, 0) {
 std::string Interpreter::Run(std::string_view code, std::string_view input) {
     int ptr = 0;
     int input_pos = 0;
-    std::string res = "";
+    std::string res;
     std::vector<int> jump(code.size());
     std::vector<int> stack;
 
