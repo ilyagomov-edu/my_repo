@@ -3,6 +3,8 @@
 #include <cstddef>
 #include <optional>
 #include <string>
+#include <unordered_map>
+#include <list>
 
 class LRUCache {
 public:
@@ -24,5 +26,19 @@ public:
 
 private:
     size_t capacity_;
-    // Your code goes here
+    struct Node {
+        std::string key;
+        int value;
+    };
+
+    using List = std::list<Node>;
+    using It = List::iterator;
+
+    struct Entry {
+        List* list;
+        It it;
+    };
+    List pinned_;
+    List normal_;
+    std::unordered_map<std::string, Entry> map_;
 };
