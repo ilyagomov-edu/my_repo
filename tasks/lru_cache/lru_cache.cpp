@@ -92,18 +92,20 @@ bool LRUCache::Unpin(const std::string& key) {
 }
 
 void LRUCache::Merge(LRUCache& other) {
-    if (this == &other)
+    if (this == &other) {
         return;
+    }
     for (auto& node : other.normal_) {
-        if (map_.count(node.key))
+        if (map_.count(node.key)) {
             continue;
-
-        if (capacity_ == 0)
+        }
+        if (capacity_ == 0) {
             break;
-
+        }
         if (Size() == capacity_) {
-            if (normal_.empty())
+            if (normal_.empty()) {
                 break;
+            }
             map_.erase(normal_.front().key);
             normal_.pop_front();
         }
@@ -111,12 +113,12 @@ void LRUCache::Merge(LRUCache& other) {
         map_[node.key] = {&normal_, std::prev(normal_.end())};
     }
     for (auto& node : other.pinned_) {
-        if (map_.count(node.key))
+        if (map_.count(node.key)) {
             continue;
-
-        if (Size() == capacity_)
+        }
+        if (Size() == capacity_) {
             break;
-
+        }
         pinned_.push_back(node);
         map_[node.key] = {&pinned_, std::prev(pinned_.end())};
     }
