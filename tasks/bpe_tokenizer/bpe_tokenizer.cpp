@@ -27,7 +27,7 @@ void BPETokenizer::Train(std::string_view text, int num_merges) {
     }
 
     for (int iter = 0; iter < num_merges; ++iter) {
-        std::map<std::pair<std::string, std::string>, long long> pair_freq;
+        std::map<std::pair<std::string, std::string>, int> pair_freq;
         for (const auto& [tokens, freq] : words) {
             for (int i = 0; i + 1 < tokens.size(); ++i) {
                 pair_freq[{tokens[i], tokens[i + 1]}] += freq;
