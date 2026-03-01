@@ -68,7 +68,7 @@ std::vector<std::string_view> SearchIndex::Query(std::string_view query, size_t 
             if (f == doc.freq.end()) {
                 continue;
             }
-            double word_freq = static_cast<double>(f->second) / doc.word_count;
+            double word_freq = static_cast<double>(f->second) / static_cast<double>(doc.word_count);
             relevance[doc_id] += word_freq * rarity;
         }
     }
