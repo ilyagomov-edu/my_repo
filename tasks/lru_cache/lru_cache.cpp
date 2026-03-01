@@ -95,7 +95,7 @@ void LRUCache::Merge(LRUCache& other) {
     if (this == &other) {
         return;
     }
-    for (auto& node : other.normal_) {
+    for (Node& node : other.normal_) {
         if (map_.count(node.key)) {
             continue;
         }
@@ -112,7 +112,7 @@ void LRUCache::Merge(LRUCache& other) {
         normal_.push_back(node);
         map_[node.key] = {&normal_, std::prev(normal_.end())};
     }
-    for (auto& node : other.pinned_) {
+    for (Node& node : other.normal_) {
         if (map_.count(node.key)) {
             continue;
         }
