@@ -11,9 +11,12 @@ std::string Interpreter::Run(std::string_view code, std::string_view input) {
     std::vector<int> stack;
 
     for (int i = 0; i < code.size(); ++i) {
+
         if (code[i] == '[') {
             stack.push_back(i);
-        } else if (code[i] == ']') {
+        }
+
+        else if (code[i] == ']') {
             int open = stack.back();
             stack.pop_back();
             jump[open] = i;
