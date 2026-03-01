@@ -1,9 +1,10 @@
 #pragma once
+#include <utility>
 
 template <typename F>
 struct Defer {
     F f;
-    Defer(F f) : f(f) {
+    explicit Defer(F f) : f(f) {
     }
     ~Defer() {
         f();
