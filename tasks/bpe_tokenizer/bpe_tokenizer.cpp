@@ -5,13 +5,11 @@ void BPETokenizer::Train(std::string_view text, int num_merges) {
     std::unordered_map<std::string, int> word_freq;
     std::string current;
     for (char c : text) {
-
         if (c == ' ') {
             if (!current.empty()) {
                 ++word_freq[current];
                 current.clear();
             }
-
         } else {
             current += c;
         }
@@ -93,13 +91,10 @@ std::vector<std::string> BPETokenizer::Encode(std::string_view word) const {
         const std::string& left = rule.first;
         const std::string& right = rule.second;
         std::vector<std::string> new_tokens;
-
         for (int i = 0; i < tokens.size();) {
-
             if (i + 1 < tokens.size() && tokens[i] == left && tokens[i + 1] == right) {
                 new_tokens.push_back(left + right);
                 i += 2;
-
             } else {
                 new_tokens.push_back(tokens[i]);
                 ++i;
