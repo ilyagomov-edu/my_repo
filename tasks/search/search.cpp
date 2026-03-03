@@ -123,7 +123,8 @@ std::vector<std::string_view> SearchIndex::Query(std::string_view query, size_t 
         return out;
     }
 
-    std::vector<std::string_view> q = Split(ToLower(query));
+    std::string query_lower = ToLower(query);
+    std::vector<std::string_view> q = Split(query_lower);
     if (q.empty()) {
         return out;
     }
