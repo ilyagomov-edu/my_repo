@@ -417,13 +417,13 @@ TEST_CASE("Stress: many documents, many queries") {
     }
 
     using namespace std::chrono_literals;
-    TimeLimiter limiter(50s);
+    TimeLimiter limiter(5s);
 
     for (const auto& q : queries) {
         auto results = index.Query(q, 3);
         REQUIRE(results.size() <= 3);
     }
 
-    CHECK(limiter.ElapsedCPUTime() < 50s);
-    CHECK(limiter.ElapsedWallTime() < 50s);
+    CHECK(limiter.ElapsedCPUTime() < 5s);
+    CHECK(limiter.ElapsedWallTime() < 5s);
 }
