@@ -3,6 +3,12 @@
 #include <algorithm>
 #include <stdexcept>
 
+namespace {
+const double MIN_COLOUR = 0.0;
+const double MAX_COLOUR = 255.0;
+const double ROUND_SHIFT = 0.5;
+}  // namespace
+
 ConvolutionFilter::ConvolutionFilter(const std::vector<std::vector<double>>& matrix) {
     matrix_ = matrix;
 }
@@ -18,13 +24,13 @@ size_t ConvolutionFilter::ClampIndex(int value, size_t border) {
 }
 
 uint8_t ConvolutionFilter::ClampColor(double value) {
-    if (value < 0.0) {
-        value = 0.0;
+    if (value < MIN_COLOUR) {
+        value = MIN_COLOUR;
     }
-    if (value > 255.0) {
-        value = 255.0;
+    if (value > MAX_COLOUR) {
+        value = MAX_COLOUR;
     }
-    return static_cast<uint8_t>(value + 0.5);
+    return static_cast<uint8_t>(value + ROUND_SHIFT);
 }
 
 Image ConvolutionFilter::ApplyMatrix(const Image& source, const std::vector<std::vector<double>>& matrix) {
@@ -51,9 +57,9 @@ Image ConvolutionFilter::ApplyMatrix(const Image& source, const std::vector<std:
 
     for (size_t y = 0; y < source.GetHeight(); ++y) {
         for (size_t x = 0; x < source.GetWidth(); ++x) {
-            double red = 0.0;
-            double green = 0.0;
-            double blue = 0.0;
+            double red = MIN_COLOUR;
+            double green = MIN_COLOUR;
+            double blue = MIN_COLOUR;
 
             for (size_t mat_y = 0; mat_y < matrix_height; ++mat_y) {
                 for (size_t mat_x = 0; mat_x < matrix_width; ++mat_x) {

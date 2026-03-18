@@ -3,6 +3,9 @@
 
 #include <fstream>
 
+const uint16_t BMP_SIGNATURE = 0x4D42;
+const uint16_t BMP_BITS_PER_PIXEL = 24;
+
 Image ReadBMP(const std::string& filename) {
     std::ifstream input(filename, std::ios::binary);
     if (!input) {
@@ -19,11 +22,11 @@ Image ReadBMP(const std::string& filename) {
         throw BmpException("Failed to read BMP headers");
     }
 
-    if (bmp_header.file_type != 0x4D42) {
+    if (bmp_header.file_type != BMP_BITS_PER_PIXEL) {
         throw BmpException("File is not a BMP");
     }
 
-    if (dib_header.bit_count != 24) {
+    if (dib_header.bit_count != BMP_SIGNATURE) {
         throw BmpException("Only 24-bit BMP is supported");
     }
 
@@ -88,7 +91,7 @@ void WriteBMP(const std::string& filename, const Image& image) {
     const uint32_t pixel_data_size = full_row_size * height;
 
     BMPHeader bmp_header{};
-    bmp_header.file_type = 0x4D42;
+    bmp_header.file_type = BMP_BITS_PER_PIXEL;
     bmp_header.file_size = sizeof(BMPHeader) + sizeof(DIBHeader) + pixel_data_size;
     bmp_header.offset_data = sizeof(BMPHeader) + sizeof(DIBHeader);
 
@@ -97,7 +100,7 @@ void WriteBMP(const std::string& filename, const Image& image) {
     dib_header.width = static_cast<int32_t>(width);
     dib_header.height = static_cast<int32_t>(height);
     dib_header.planes = 1;
-    dib_header.bit_count = 24;
+    dib_header.bit_count = BMP_BITS_PER_PIXEL;
     dib_header.compression = 0;
     dib_header.size_image = pixel_data_size;
 

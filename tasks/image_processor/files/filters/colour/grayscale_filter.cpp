@@ -1,8 +1,12 @@
 #include "grayscale_filter.h"
 
+const double RED_WEIGHT = 0.299;
+const double GREEN_WEIGHT = 0.587;
+const double BLUE_WEIGHT = 0.114;
+
 Pixel GrayscaleFilter::ApplyToPixel(const Pixel& pixel) const {
-    double gray = 0.299 * static_cast<double>(pixel.r) + 0.587 * static_cast<double>(pixel.g) +
-                  0.114 * static_cast<double>(pixel.b);
+    double gray = RED_WEIGHT * static_cast<double>(pixel.r) + GREEN_WEIGHT * static_cast<double>(pixel.g) +
+                  BLUE_WEIGHT * static_cast<double>(pixel.b);
 
     uint8_t value = static_cast<uint8_t>(gray);
 
