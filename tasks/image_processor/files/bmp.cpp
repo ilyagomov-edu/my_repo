@@ -22,11 +22,11 @@ Image ReadBMP(const std::string& filename) {
         throw BmpException("Failed to read BMP headers");
     }
 
-    if (bmp_header.file_type != BMP_BITS_PER_PIXEL) {
+    if (bmp_header.file_type != BMP_SIGNATURE) {
         throw BmpException("File is not a BMP");
     }
 
-    if (dib_header.bit_count != BMP_SIGNATURE) {
+    if (dib_header.bit_count != BMP_BITS_PER_PIXEL) {
         throw BmpException("Only 24-bit BMP is supported");
     }
 
