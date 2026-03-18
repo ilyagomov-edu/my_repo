@@ -91,7 +91,7 @@ void WriteBMP(const std::string& filename, const Image& image) {
     const uint32_t pixel_data_size = full_row_size * height;
 
     BMPHeader bmp_header{};
-    bmp_header.file_type = BMP_BITS_PER_PIXEL;
+    bmp_header.file_type = BMP_SIGNATURE;
     bmp_header.file_size = sizeof(BMPHeader) + sizeof(DIBHeader) + pixel_data_size;
     bmp_header.offset_data = sizeof(BMPHeader) + sizeof(DIBHeader);
 
