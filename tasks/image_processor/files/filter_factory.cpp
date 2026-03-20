@@ -7,6 +7,7 @@
 #include "filters/convolution/gaussian_blur_filter.h"
 #include "filters/convolution/edge_detection_filter.h"
 #include "filters/convolution/sharpening_filter.h"
+#include "filters/convolution/boxed_blur_filter.h"
 #include "filters/wave_distortion_filter.h"
 
 int ParseInt(const std::string& s) {
@@ -57,6 +58,14 @@ FilterFactory::FilterFactory() {
         }
 
         return std::make_unique<SharpeningFilter>();
+    };
+
+    filter_dict_["boxed"] = [](const std::vector<std::string>& args) {
+        if (!args.empty()) {
+            throw FilterException("Filter -boxed does not take arguments");
+        }
+
+        return std::make_unique<BoxedBlurFilter>();
     };
 
     filter_dict_["neg"] = [](const std::vector<std::string>& args) {

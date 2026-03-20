@@ -19,4 +19,5 @@ add_executable(
     files/filters/colour/colour_filter.cpp
     files/filters/colour/grayscale_filter.cpp
     files/filters/colour/negative_filter.cpp
+    files/filters/convolution/boxed_blur_filter.cpp
 )
